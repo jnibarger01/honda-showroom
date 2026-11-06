@@ -17,6 +17,7 @@ import {
   Layers
 } from 'lucide-react';
 import { SHOWROOM_METRICS } from '../data/showroomData';
+import facadeImage from '../assets/images/honda_flagship_facade_1793877759933.jpg';
 
 interface HeroSectionProps {
   onSelectTab: (tab: string) => void;
@@ -30,7 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectTab, onOpenSch
       <div className="relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
         <div className="relative aspect-[21/9] min-h-[440px] max-h-[560px] w-full bg-slate-950 flex items-center justify-center overflow-hidden">
           <img
-            src="/src/assets/images/honda_flagship_facade_1793877759933.jpg"
+            src={facadeImage}
             alt="Honda Flagship Showroom and Mobility Experience Center Facade at Twilight"
             className="w-full h-full object-cover object-center"
           />

@@ -368,7 +368,7 @@ export const CONSTRUCTION_PHASES: ConstructionPhase[] = [
     phase: 3,
     title: "Interior Fit-Out & Technology Integration",
     durationWeeks: 10,
-    progress: 88,
+    progress: 67,
     tasks: [
       { title: "Matte porcelain tiling, acoustic timber slats, and oak lounge installation", completed: true, contractor: "Porcelanosa Architectural" },
       { title: "4K touchscreen tables, 360° vehicle turntable, & VIP reveal lighting matrix", completed: true, contractor: "Panasonic System Solutions" },
@@ -379,7 +379,7 @@ export const CONSTRUCTION_PHASES: ConstructionPhase[] = [
     phase: 4,
     title: "Merchandising & Grand Opening",
     durationWeeks: 4,
-    progress: 45,
+    progress: 33,
     tasks: [
       { title: "Illuminated red Honda 'H' emblem & exterior plaza signage activation", completed: true, contractor: "Pattison Sign Group" },
       { title: "Hero vehicle turntable staging & TrailSport terrain natural rock placement", completed: false, contractor: "Honda Visual Merchandising" },

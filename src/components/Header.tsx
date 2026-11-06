@@ -104,6 +104,23 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
+        <select
+          aria-label="Showroom section"
+          value={activeTab}
+          onChange={(event) => setActiveTab(event.target.value)}
+          className="lg:hidden min-w-0 w-28 sm:w-44 bg-slate-900 border border-slate-700 rounded-md text-xs text-white px-2 py-2"
+        >
+          <option value="overview">Overview</option>
+          <option value="blueprint">Floor Plan</option>
+          <option value="gallery">Gallery</option>
+          <option value="configurator">Configurator</option>
+          <option value="delivery">VIP Delivery</option>
+          <option value="service">Service Center</option>
+          <option value="hospitality">Hospitality</option>
+          <option value="sustainability">Sustainability</option>
+          <option value="phases">Build Phases</option>
+        </select>
+
         {/* Zone 3: Primary Action & Quick Tools */}
         <div className="flex items-center gap-3 shrink-0">
           <button

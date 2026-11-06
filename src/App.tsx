@@ -32,6 +32,7 @@ import {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('overview');
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string>('civic-type-r');
   const [scheduleModalOpen, setScheduleModalOpen] = useState<boolean>(false);
   const [digitalModalOpen, setDigitalModalOpen] = useState<boolean>(false);
   const [configuredVehicleForReveal, setConfiguredVehicleForReveal] = useState<{
@@ -45,6 +46,7 @@ export default function App() {
   });
 
   const handleConfigureVehicle = (modelId: string) => {
+    setSelectedVehicleId(modelId);
     setActiveTab('configurator');
   };
 
@@ -126,7 +128,7 @@ export default function App() {
         )}
 
         {activeTab === 'configurator' && (
-          <ConfiguratorStudio onSendToVipReveal={handleSendToVipReveal} />
+          <ConfiguratorStudio initialVehicleId={selectedVehicleId} onSendToVipReveal={handleSendToVipReveal} />
         )}
 
         {activeTab === 'delivery' && (
@@ -210,7 +212,7 @@ export default function App() {
 
           <div className="pt-6 border-t border-slate-850 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500">
             <div className="flex items-center gap-3">
-              <span>© {new Date().getFullYear()} American Honda Motor Co., Inc.</span>
+              <span>© {new Date().getFullYear()} Independent Honda-inspired concept demo · Not affiliated with Honda</span>
               <span aria-hidden="true">·</span>
               <span>All specifications subject to architectural verification</span>
             </div>

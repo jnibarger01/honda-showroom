@@ -29,6 +29,7 @@ export const FloorPlanViewer: React.FC<FloorPlanViewerProps> = ({ onSelectZoneEx
 
   return (
     <div className="space-y-6">
+      <p className="text-xs text-amber-300 border border-amber-800/50 rounded-md px-3 py-2">Conceptual layout only — not surveyed, engineered, or suitable for construction permitting.</p>
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-5">
         <div>

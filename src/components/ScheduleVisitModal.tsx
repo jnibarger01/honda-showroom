@@ -131,8 +131,9 @@ export const ScheduleVisitModal: React.FC<ScheduleVisitModalProps> = ({ isOpen, 
             {/* Contact Information */}
             <div className="space-y-2 text-xs">
               <div>
-                <label className="text-slate-400 block mb-1">Full Name:</label>
+                <label htmlFor="demo-full-name" className="text-slate-400 block mb-1">Full Name:</label>
                 <input
+                  id="demo-full-name"
                   type="text"
                   required
                   placeholder="e.g. Jordan Mitchell"
@@ -144,8 +145,9 @@ export const ScheduleVisitModal: React.FC<ScheduleVisitModalProps> = ({ isOpen, 
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-slate-400 block mb-1">Email:</label>
+                  <label htmlFor="demo-email" className="text-slate-400 block mb-1">Email:</label>
                   <input
+                    id="demo-email"
                     type="email"
                     required
                     placeholder="jordan@example.com"
@@ -155,8 +157,9 @@ export const ScheduleVisitModal: React.FC<ScheduleVisitModalProps> = ({ isOpen, 
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400 block mb-1">Mobile Phone:</label>
+                  <label htmlFor="demo-phone" className="text-slate-400 block mb-1">Mobile Phone:</label>
                   <input
+                    id="demo-phone"
                     type="tel"
                     required
                     placeholder="(555) 234-5678"
@@ -172,7 +175,7 @@ export const ScheduleVisitModal: React.FC<ScheduleVisitModalProps> = ({ isOpen, 
               type="submit"
               className="w-full py-2.5 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold text-xs rounded-xl shadow-md transition-all mt-2"
             >
-              Confirm VIP Experience Reservation
+              Preview Demo Visit Request
             </button>
           </form>
         ) : (
@@ -182,16 +185,16 @@ export const ScheduleVisitModal: React.FC<ScheduleVisitModalProps> = ({ isOpen, 
             </div>
             <div>
               <h4 className="text-xl font-display font-bold text-white">
-                Reservation Confirmed
+                Demo Request Preview
               </h4>
               <p className="text-xs text-slate-300 mt-1 max-w-sm mx-auto leading-relaxed">
-                Thank you, {customerName}. Your {visitType.replace('-', ' ')} on <strong>{date} at {timeSlot}</strong> has been scheduled.
+                Thank you, {customerName}. This is a demo: no appointment has been booked or sent to a dealership. Your requested {visitType.replace('-', ' ')} would be <strong>{date} at {timeSlot}</strong>.
               </p>
             </div>
             <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs text-left max-w-sm mx-auto space-y-1 font-mono-numbers">
-              <div className="text-slate-400">• Check-in Pass: <span className="text-white">#HN-RES-{Math.floor(1000 + Math.random() * 9000)}</span></div>
-              <div className="text-slate-400">• Concierge: <span className="text-emerald-400">Kenji Sato Assigned</span></div>
-              <div className="text-slate-400">• Lounge Bar: <span className="text-white">Complimentary Barista Access</span></div>
+              <div className="text-slate-400">• Request status: <span className="text-white">Not submitted</span></div>
+              <div className="text-slate-400">• Concierge: <span className="text-slate-300">Not assigned</span></div>
+              <div className="text-slate-400">• Contact information: <span className="text-white">Not saved or sent</span></div>
             </div>
             <button
               onClick={() => {

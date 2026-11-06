@@ -40,6 +40,7 @@ export const ImplementationTracker: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <p className="text-xs text-amber-300 border border-amber-800/50 rounded-md px-3 py-2">Concept project checklist only; changes remain in this page and are not saved or sent to a contractor.</p>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-5">
         <div>

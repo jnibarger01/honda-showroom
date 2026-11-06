@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { SUSTAINABILITY_STATS, SHOWROOM_METRICS } from '../data/showroomData';
+import facadeImage from '../assets/images/honda_flagship_facade_1793877759933.jpg';
 import { 
   Sun, 
   Zap, 
@@ -34,7 +35,7 @@ export const SustainabilityDashboard: React.FC = () => {
           Sustainability & Renewable Infrastructure
         </h2>
         <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-          Engineered from the ground up to minimize ecological footprint: 64% daytime solar self-sufficiency, 25 high-voltage public & fleet EV chargers, and closed-loop wash water reclamation.
+          Conceptual facility specifications and synthetic metrics only. No live energy, charging station, or building telemetry is connected.
         </p>
       </div>
 
@@ -42,7 +43,7 @@ export const SustainabilityDashboard: React.FC = () => {
       <div className="relative bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
         <div className="relative aspect-[21/9] max-h-[380px] w-full bg-slate-950 flex items-center justify-center overflow-hidden">
           <img
-            src="/src/assets/images/honda_flagship_facade_1793877759933.jpg"
+            src={facadeImage}
             alt="Flagship Honda Showroom Eco Facade and Level 3 DC Fast Chargers"
             className="w-full h-full object-cover"
           />

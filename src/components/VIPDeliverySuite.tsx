@@ -19,6 +19,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { playDeliveryRevealChime } from '../utils/audioEngine';
+import vipDeliveryImage from '../assets/images/vip_delivery_suite_1793877761528.jpg';
 
 interface VIPDeliverySuiteProps {
   initialConfig?: {
@@ -68,6 +69,7 @@ export const VIPDeliverySuite: React.FC<VIPDeliverySuiteProps> = ({ initialConfi
 
   return (
     <div className="space-y-6">
+      <p className="text-xs text-amber-300 border border-amber-800/50 rounded-md px-3 py-2">Virtual demo only: doors, lighting, sounds and delivery staging do not control physical systems.</p>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
@@ -116,7 +118,7 @@ export const VIPDeliverySuite: React.FC<VIPDeliverySuiteProps> = ({ initialConfi
           <div className="relative aspect-[16/9] bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center">
             {/* Real high-fidelity VIP Delivery Suite Photo */}
             <img
-              src="/src/assets/images/vip_delivery_suite_1793877761528.jpg"
+              src={vipDeliveryImage}
               alt="Honda VIP Delivery Suite with LED grid"
               className={`w-full h-full object-cover transition-all duration-700 ${
                 isRevealed ? 'brightness-110 saturate-105' : 'brightness-90'

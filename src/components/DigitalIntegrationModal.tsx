@@ -75,7 +75,7 @@ export const DigitalIntegrationModal: React.FC<DigitalIntegrationModalProps> = (
             Honda Digital Experience Suite
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Geofenced HondaLink check-in, interactive digital vehicle spec stands, and biometric key dispensing.
+            SIMULATION ONLY — no HondaLink account, geolocation system, biometric reader, or key hardware is connected.
           </p>
         </div>
 

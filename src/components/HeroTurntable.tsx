@@ -20,6 +20,13 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { playVtecRevSound } from '../utils/audioEngine';
+import type { ComponentType } from 'react';
+import typeRImage from '../assets/images/civic_type_r_turntable_1793877760605.jpg';
+import prologueImage from '../assets/images/prologue_ev_showcase_1793877762821.jpg';
+const Vehicle3DViewer = React.lazy(async (): Promise<{ default: ComponentType }> => {
+  const module = await import('./Vehicle3DViewer');
+  return { default: module.Vehicle3DViewer };
+});
 
 interface HeroTurntableProps {
   onConfigureVehicle: (modelId: string) => void;
@@ -32,6 +39,7 @@ export const HeroTurntable: React.FC<HeroTurntableProps> = ({ onConfigureVehicle
   const [lightingMode, setLightingMode] = useState<'studio' | 'daylight' | 'twilight'>('studio');
   const [showBatteryChassis, setShowBatteryChassis] = useState<boolean>(false);
   const [revvingStatus, setRevvingStatus] = useState<boolean>(false);
+  const [show3D, setShow3D] = useState<boolean>(false);
 
   // Auto-spin animation
   useEffect(() => {
@@ -109,6 +117,20 @@ export const HeroTurntable: React.FC<HeroTurntableProps> = ({ onConfigureVehicle
         </div>
       </div>
 
+      <div className="flex items-center justify-between gap-3 bg-slate-900/70 border border-slate-800 rounded-lg px-4 py-3">
+        <div className="text-xs text-slate-300">
+          360° photo-stage simulation · Optional actual .glb viewer with original demo geometry
+        </div>
+        <button
+          type="button"
+          onClick={() => setShow3D((current) => !current)}
+          className="shrink-0 bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-3 py-2 rounded-md"
+        >
+          {show3D ? 'Close 3D Concept' : 'Explore 3D Concept'}
+        </button>
+      </div>
+      {show3D && <React.Suspense fallback={<p className="text-xs text-blue-300">Loading 3D viewer...</p>}><Vehicle3DViewer /></React.Suspense>}
+
       {/* Turntable Showcase Viewport */}
       <div className="relative bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
         {/* Visual Stage */}
@@ -128,7 +150,7 @@ export const HeroTurntable: React.FC<HeroTurntableProps> = ({ onConfigureVehicle
           {activeZoneVehicle === 'type-r' && (
             <div className="relative w-full h-full flex items-center justify-center">
               <img
-                src="/src/assets/images/civic_type_r_turntable_1793877760605.jpg"
+                src={typeRImage}
                 alt="Honda Civic Type R on Showroom Turntable"
                 className="w-full h-full object-cover transition-transform duration-300"
                 style={{
@@ -148,7 +170,7 @@ export const HeroTurntable: React.FC<HeroTurntableProps> = ({ onConfigureVehicle
           {activeZoneVehicle === 'prologue-ev' && (
             <div className="relative w-full h-full flex items-center justify-center">
               <img
-                src="/src/assets/images/prologue_ev_showcase_1793877762821.jpg"
+                src={prologueImage}
                 alt="Honda Prologue EV with Battery Chassis Showcase"
                 className="w-full h-full object-cover"
               />

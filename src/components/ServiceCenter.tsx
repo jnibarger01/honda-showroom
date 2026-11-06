@@ -100,7 +100,7 @@ export const ServiceCenter: React.FC = () => {
             Express Service & Maintenance Center
           </h2>
           <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            16 precision hydraulic and EV battery lifts, Hunter 3D drive-through scanner lane, and automated vertical carousel parts logistics.
+            Demo data only — simulated 16 service bays, tire measurements, and parts retrieval. No vehicles or dealership systems are connected.
           </p>
         </div>
 

@@ -41,6 +41,7 @@ export const ConfiguratorStudio: React.FC<ConfiguratorStudioProps> = ({
   const [activeTab, setActiveTab] = useState<'paint' | 'interior' | 'wheels' | 'accessories' | 'finance'>('paint');
   const [vrModeActive, setVrModeActive] = useState<boolean>(false);
   const [savedAlert, setSavedAlert] = useState<boolean>(false);
+  const [saveError, setSaveError] = useState<boolean>(false);
 
   // Financial calculator state
   const [financeType, setFinanceType] = useState<'lease' | 'loan'>('lease');
@@ -87,8 +88,26 @@ export const ConfiguratorStudio: React.FC<ConfiguratorStudioProps> = ({
   };
 
   const handleSaveBuild = () => {
-    setSavedAlert(true);
-    setTimeout(() => setSavedAlert(false), 3000);
+    const build = {
+      modelId: selectedVehicle.id,
+      color: activeColor.name,
+      interior: activeInterior.name,
+      wheels: activeWheel.name,
+      accessories: [...selectedAccessories],
+      price: totalPrice,
+      savedAt: new Date().toISOString(),
+    };
+    try {
+      const stored = JSON.parse(window.localStorage.getItem('honda-showroom:builds') || '[]');
+      const existing = Array.isArray(stored) ? stored : [];
+      window.localStorage.setItem('honda-showroom:builds', JSON.stringify([build, ...existing].slice(0, 20)));
+      setSaveError(false);
+      setSavedAlert(true);
+    } catch {
+      setSaveError(true);
+      setSavedAlert(false);
+    }
+    setTimeout(() => { setSavedAlert(false); setSaveError(false); }, 4000);
   };
 
   const handleSendToDelivery = () => {
@@ -476,7 +495,7 @@ export const ConfiguratorStudio: React.FC<ConfiguratorStudioProps> = ({
                       financeType === 'lease' ? 'bg-slate-800 text-white font-medium' : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    Lease (36 Mo)
+                    Lease
                   </button>
                   <button
                     onClick={() => setFinanceType('loan')}
@@ -543,13 +562,14 @@ export const ConfiguratorStudio: React.FC<ConfiguratorStudioProps> = ({
                 </div>
                 <div className="flex justify-between text-slate-400">
                   <span>Destination & Handling:</span>
-                  <span className="font-mono-numbers text-slate-200">$1,395</span>
+                  <span className="font-mono-numbers text-slate-200">Excluded from demo estimate</span>
                 </div>
                 <div className="border-t border-slate-800 pt-2 flex justify-between font-semibold text-white">
-                  <span>Estimated Monthly:</span>
+                  <span>Illustrative Monthly:</span>
                   <span className="font-mono-numbers text-red-400 text-sm">${calculateMonthly()}/mo*</span>
                 </div>
               </div>
+              <p className="text-[11px] text-amber-300">Demo math only, not a dealer quote or financing offer. Rates and residuals are assumed; destination charges, tax, registration, dealer fees and credit terms are excluded.</p>
             </div>
           )}
 
@@ -563,7 +583,7 @@ export const ConfiguratorStudio: React.FC<ConfiguratorStudioProps> = ({
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-[11px] text-slate-400">Estimated Lease</div>
+                <div className="text-[11px] text-slate-400">{financeType === 'lease' ? 'Illustrative Lease' : 'Illustrative Loan'}</div>
                 <div className="text-sm font-semibold text-red-400 font-mono-numbers">
                   ${calculateMonthly()}/mo
                 </div>
@@ -588,10 +608,11 @@ export const ConfiguratorStudio: React.FC<ConfiguratorStudioProps> = ({
               </button>
             </div>
 
+            {saveError && <p role="alert" className="text-xs text-red-400">Could not save build on this device.</p>}
             {savedAlert && (
               <div className="p-2 bg-emerald-950/80 border border-emerald-700 text-emerald-300 text-xs rounded-lg flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Specification sheet synchronized with your HondaLink account.</span>
+                <span>Build saved on this device only. Not synced with HondaLink.</span>
               </div>
             )}
           </div>
